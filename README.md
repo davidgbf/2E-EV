@@ -14,7 +14,7 @@ Submitted to *Transportation Research Part D: Transport and Environment* (Specia
 
 ## 📌 Overview
 
-This repository provides an end-to-end, data-driven Operations Research (OR) framework for solving the **Two-Echelon Stochastic Multi-Commodity Location-Routing Problem with Electric Vehicles and Synchronization (2E-S-MC-LRP-EV)** (formulated as a two-stage stochastic program, **Version 35.0**).
+This repository provides an end-to-end, data-driven Operations Research (OR) framework for solving the **Two-Echelon Stochastic Multi-Commodity Location-Routing Problem with Electric Vehicles and Synchronization (2E-S-MC-LRP-EV)** (formulated as a two-stage stochastic program).
 
 The framework redesigns municipal solid waste (MSW) reverse logistics networks by coupling:
 - **First Echelon (E1):** Capillary collection across residential corridors using light-duty electric vehicles (EVs, `1.2 t` payload, `35 kWh` LFP battery).
@@ -25,7 +25,7 @@ The pipeline is benchmarked symmetrically against five ablation configurations a
 
 ---
 
-## ✨ Key Methodological Features (V35.0)
+## ✨ Key Methodological Features
 
 1. **Spatial Data Mining & Dry-Recyclables Disaggregation:** Extracts directed urban road networks via OSMnx (`2.2.0`) and building footprints via Overture Maps (with OSM fallback), applying piecewise mass-preserving dasymetric disaggregation (`A_thr = 300 m²`, cap `3,000 m²`, exponent `0.85`), Moran's *I* spatial autocorrelation checks, and dry-only gravimetric sorting (`paper, plastic, glass, metal`).
 2. **Dual-Risk Stochastic Demand:** Projects 10-year waste dynamics using a 10,000-path Geometric Brownian Motion (GBM) Monte Carlo simulation, pairing expected demand with the average inter-collection interval (`Nom`, `7/3` days, `π = 0.80`) and 95th-percentile demand with the 3-day weekend interval (`Peak`, `π = 0.20`).
@@ -90,7 +90,7 @@ $env:GRB_LICENSEID="your-license-id"
 ## 🚀 Usage
 
 ### 1. Single-Municipality Execution
-Open **`Open_LRP_New_35_Tocantins.ipynb`** (or export it to `.py`), set the target municipality listed in `municipios_data.txt`:
+Open **`LRP_EV.ipynb`** (or export it to `.py`), set the target municipality listed in `municipios_data.txt`:
 ```python
 MUNICIPIO_TO = "Divinópolis do Tocantins"
 ```
@@ -104,16 +104,16 @@ The pipeline automatically handles:
 ### 2. Multi-City Aggregation, Statistical Tests & LaTeX Tables
 After running the 37 municipalities from `municipios_data.txt`, execute:
 ```bash
-python aggregate_37_cities_V35.py
+python aggregate_results.py
 ```
 This script produces:
-- **`trd_outputs/Aggregated_37_Cities_V35.xlsx`** — master statewide audit workbook.
-- **`trd_outputs/tables/`** — ready-to-compile LaTeX tables (`tab_1` through `tab_5` and sorted `tab_D1_full_computational_results.tex`).
-- **`trd_outputs/figures/`** — 7 statewide aggregated 300-DPI figures.
+- **`outputs/Aggregated_37_Cities.xlsx`** — master statewide audit workbook.
+- **`outputs/tables/`** — ready-to-compile LaTeX tables (`tab_1` through `tab_5` and sorted `tab_D1_full_computational_results.tex`).
+- **`outputs/figures/`** — 7 statewide aggregated 300-DPI figures.
 
 ---
 
-## 📊 Summary of Benchmark Results (37 Municipalities, V35.0)
+## 📊 Summary of Benchmark Results (37 Municipalities)
 
 ### 2E-EV Full vs. 1E-Diesel Baseline (Per-Municipality Normalized Metrics)
 
@@ -145,15 +145,15 @@ This script produces:
 ## 📈 Analytical Output Panels
 
 ### Single-Municipality Panels (300 DPI)
-1. **`Panel_1_Analytics_V35.png`:** 10-year Monte Carlo GBM demand projections and cradle-to-grave GHG decomposition.
-2. **`Panel_2_Geospatial_V35.png`:** Building-level macro-zoning, street-anchored arc-districting, and KDE demand heatmap.
-3. **`Panel_3_Topologies_V35.png`:** 1E baseline routes vs. consolidated 2E-EV tours and smart-bin allocations (`LineCollection`).
-4. **`Panel_4_Ablation_LCA_V35.png`:** 6-scenario NPV economics, daily TCO breakdown (incl. maintenance & CBE credits), and Cap-and-Trade exposure.
-5. **`Panel_5_Pareto_Payback_V35.png`:** Real hybrid `(Δ_max, Profit)` Pareto frontier with automatic utopia knee selection, RD sensitivity, and 25-year debt-financed DCF curves.
-6. **`Panel_6_Sensitivity_V35.png`:** Grid carbon intensity parity (S1), diesel vs. electricity TCO heatmap (S3), and tornado sensitivity diagram (S4).
+1. **`Panel_1_Analytics.png`:** 10-year Monte Carlo GBM demand projections and cradle-to-grave GHG decomposition.
+2. **`Panel_2_Geospatial.png`:** Building-level macro-zoning, street-anchored arc-districting, and KDE demand heatmap.
+3. **`Panel_3_Topologies.png`:** 1E baseline routes vs. consolidated 2E-EV tours and smart-bin allocations (`LineCollection`).
+4. **`Panel_4_Ablation_LCA.png`:** 6-scenario NPV economics, daily TCO breakdown (incl. maintenance & CBE credits), and Cap-and-Trade exposure.
+5. **`Panel_5_Pareto_Payback.png`:** Real hybrid `(Δ_max, Profit)` Pareto frontier with automatic utopia knee selection, RD sensitivity, and 25-year debt-financed DCF curves.
+6. **`Panel_6_Sensitivity.png`:** Grid carbon intensity parity (S1), diesel vs. electricity TCO heatmap (S3), and tornado sensitivity diagram (S4).
 
 ### Statewide Aggregated Figures (`trd_outputs/figures/`)
-- `Agg_Cost_Components_V35.png` · `Agg_Violin_TCO_Rev_GHG_V35.png` · `Agg_Trajectories_NPV_V35.png` · `Agg_Profit_Distribution_V35.png` · `Agg_Scale_Effects_Fleet_V35.png` · `Agg_Equity_Pareto_V35.png` · `Agg_Sensitivity_Suite_V35.png`
+- `Agg_Cost_Components.png` · `Agg_Violin_TCO_Rev_GHG.png` · `Agg_Trajectories_NPV.png` · `Agg_Profit_Distribution.png` · `Agg_Scale_Effects_Fleet.png` · `Agg_Equity_Pareto.png` · `Agg_Sensitivity_Suite.png`
 
 ---
 
@@ -161,11 +161,11 @@ This script produces:
 
 ```text
 2E-EV/
-├── Open_LRP_New_35_Tocantins.ipynb     # Main V35.0 single-municipality optimization pipeline
-├── aggregate_37_cities_V35.py          # Multi-city aggregator, Wilcoxon tests, LaTeX & figures
+├── LRP_EV.ipynb                        # Main single-municipality optimization pipeline
+├── aggregate_results.py                # Multi-city aggregator, Wilcoxon tests, LaTeX & figures
 ├── municipios_data.txt                 # Empirical input dataset (37 municipalities, Tocantins)
 ├── trd_outputs/
-│   ├── Aggregated_37_Cities_V35.xlsx   # Master statewide audit workbook
+│   ├── Aggregated_37_Cities.xlsx       # Master statewide audit workbook
 │   ├── tables/                         # Generated LaTeX tables (tab_1..tab_5, tab_D1)
 │   └── figures/                        # Generated 300-DPI aggregated panels
 ├── LICENSE
